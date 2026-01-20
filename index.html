@@ -41,109 +41,132 @@
         /* Шапка */
         header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-            padding: 20px 0;
-            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
             position: sticky;
             top: 0;
             z-index: 100;
         }
         
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
         .logo {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
         
         .logo-icon {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: var(--accent-color);
             text-shadow: 0 0 10px rgba(224, 176, 255, 0.7);
         }
         
         .logo-text {
-            font-size: 2.2rem;
+            font-size: 1.6rem;
             font-weight: 800;
             background: linear-gradient(to right, #fff, var(--accent-color));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
         
         .logo-subtitle {
-            font-size: 1.2rem;
+            font-size: 0.9rem;
             color: var(--accent-color);
             font-weight: 500;
+            display: none;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
         }
         
         /* Главный контент */
         .main-content {
             flex: 1;
-            padding: 40px 0;
+            padding: 30px 0;
         }
         
         .hero {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
         
         .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
             background: linear-gradient(to right, var(--accent-color), var(--primary-color));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+            text-shadow: 0 3px 10px rgba(138, 43, 226, 0.3);
+            line-height: 1.3;
         }
         
         .hero p {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             max-width: 800px;
-            margin: 0 auto 30px;
+            margin: 0 auto 25px;
             color: var(--text-secondary);
+            line-height: 1.5;
         }
         
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
         }
         
         .feature-card {
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 30px;
+            border-radius: 12px;
+            padding: 25px 20px;
             text-align: center;
             transition: all 0.3s ease;
             border: 1px solid rgba(138, 43, 226, 0.2);
         }
         
         .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.3);
             border-color: var(--primary-color);
         }
         
         .feature-icon {
-            font-size: 3rem;
+            font-size: 2.5rem;
             color: var(--primary-color);
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
             color: var(--accent-color);
+        }
+        
+        .feature-card p {
+            font-size: 1rem;
+            color: var(--text-secondary);
         }
         
         /* Кнопки */
         .buttons-container {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin-top: 40px;
+            gap: 20px;
+            margin-top: 35px;
             flex-wrap: wrap;
         }
         
@@ -151,15 +174,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            padding: 18px 35px;
-            font-size: 1.2rem;
+            gap: 12px;
+            padding: 16px 25px;
+            font-size: 1.1rem;
             font-weight: 600;
-            border-radius: 12px;
+            border-radius: 10px;
             text-decoration: none;
             transition: all 0.3s ease;
-            min-width: 250px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
         }
         
         .btn-telegram {
@@ -167,21 +192,21 @@
             color: white;
         }
         
-        .btn-info {
+        .btn-info, .btn-reviews {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
             color: white;
         }
         
         .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
         }
         
         .btn:active {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
         
-        /* Модальное окно информации */
+        /* Модальные окна */
         .modal {
             display: none;
             position: fixed;
@@ -189,43 +214,52 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.85);
             z-index: 1000;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px;
+            overflow-y: auto;
         }
         
         .modal-content {
             background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
-            border-radius: 20px;
-            padding: 40px;
+            border-radius: 15px;
+            padding: 30px;
             max-width: 700px;
             width: 100%;
             border: 2px solid var(--primary-color);
-            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.5);
+            box-shadow: 0 12px 35px rgba(138, 43, 226, 0.5);
             position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
         }
         
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         .modal-title {
-            font-size: 2rem;
+            font-size: 1.8rem;
             color: var(--accent-color);
+            line-height: 1.3;
         }
         
         .close-btn {
             background: none;
             border: none;
             color: var(--text-color);
-            font-size: 2rem;
+            font-size: 1.8rem;
             cursor: pointer;
             transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .close-btn:hover {
@@ -233,32 +267,185 @@
         }
         
         .info-content {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
         
         .info-section {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         .info-section h3 {
             color: var(--primary-color);
-            margin-bottom: 15px;
-            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         
         .info-section p {
             color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding-left: 25px;
+        }
+        
+        /* Форма отзывов */
+        .review-form {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+        
+        .review-form h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .rating-container {
+            margin-bottom: 20px;
+        }
+        
+        .rating-label {
+            display: block;
             margin-bottom: 10px;
-            padding-left: 30px;
+            color: var(--text-secondary);
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .star {
+            font-size: 2.2rem;
+            color: #444;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .star.selected {
+            color: gold;
+        }
+        
+        .star:hover {
+            color: gold;
+        }
+        
+        .rating-text {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .review-textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 15px;
+        }
+        
+        .review-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .form-btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+        }
+        
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+        }
+        
+        .form-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        /* Отображение отзывов */
+        .reviews-container {
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .review-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .review-author {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .review-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .review-stars {
+            color: gold;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .review-text {
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+        
+        .no-reviews {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 30px;
+            font-style: italic;
         }
         
         /* Подвал */
         footer {
             background-color: #0a0a0a;
-            padding: 30px 0;
+            padding: 25px 0;
             text-align: center;
             margin-top: auto;
             border-top: 2px solid var(--primary-dark);
@@ -266,35 +453,48 @@
         
         .footer-text {
             color: var(--text-secondary);
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
         
-        /* Адаптивность */
+        /* Адаптивность для мобильных */
         @media (max-width: 768px) {
-            .logo-text {
-                font-size: 1.8rem;
+            .mobile-menu-btn {
+                display: block;
             }
             
             .logo-subtitle {
-                font-size: 1rem;
+                display: block;
+            }
+            
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.8rem;
             }
             
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 1.8rem;
             }
             
             .hero p {
-                font-size: 1.1rem;
+                font-size: 1rem;
             }
             
             .btn {
-                min-width: 200px;
-                padding: 15px 25px;
-                font-size: 1.1rem;
+                min-width: 100%;
+                max-width: 300px;
+                padding: 14px 20px;
+                font-size: 1rem;
+            }
+            
+            .buttons-container {
+                gap: 15px;
             }
             
             .modal-content {
-                padding: 25px;
+                padding: 20px;
             }
             
             .modal-title {
@@ -304,29 +504,63 @@
             .info-content {
                 font-size: 1rem;
             }
-        }
-        
-        @media (max-width: 480px) {
-            .logo-text {
-                font-size: 1.5rem;
+            
+            .info-section p {
+                padding-left: 15px;
             }
             
-            .hero h1 {
+            .star {
                 font-size: 1.8rem;
             }
             
-            .buttons-container {
-                flex-direction: column;
-                align-items: center;
+            .review-textarea {
+                min-height: 100px;
             }
             
-            .btn {
-                width: 100%;
-                max-width: 300px;
+            .form-btn {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-container {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+            
+            .mobile-menu-btn {
+                position: absolute;
+                right: 20px;
+                top: 15px;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
             }
             
             .feature-card {
-                padding: 20px;
+                padding: 20px 15px;
+            }
+            
+            .feature-icon {
+                font-size: 2rem;
+            }
+            
+            .modal-title {
+                font-size: 1.3rem;
+            }
+            
+            .info-section h3 {
+                font-size: 1.1rem;
             }
         }
     </style>
@@ -334,7 +568,7 @@
 <body>
     <!-- Шапка -->
     <header>
-        <div class="container">
+        <div class="container header-container">
             <div class="logo">
                 <div class="logo-icon">⚡</div>
                 <div>
@@ -342,6 +576,9 @@
                     <div class="logo-subtitle">Лучший магазин саппортов для PUBG</div>
                 </div>
             </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
@@ -359,7 +596,10 @@
                         <i class="fab fa-telegram"></i> Телеграмм группа
                     </a>
                     <button id="infoBtn" class="btn btn-info">
-                        <i class="fas fa-info-circle"></i> Информация о магазине
+                        <i class="fas fa-info-circle"></i> Информация
+                    </button>
+                    <button id="reviewsBtn" class="btn btn-reviews">
+                        <i class="fas fa-star"></i> Отзывы
                     </button>
                 </div>
             </section>
@@ -431,6 +671,44 @@
         </div>
     </div>
 
+    <!-- Модальное окно с отзывами -->
+    <div id="reviewsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">⭐ Отзывы покупателей</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            
+            <!-- Форма для добавления отзыва -->
+            <div class="review-form">
+                <h3>Оставьте свой отзыв</h3>
+                <div class="rating-container">
+                    <label class="rating-label">Оцените наш магазин:</label>
+                    <div class="star-rating">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <div class="rating-text" id="ratingText">Выберите оценку</div>
+                </div>
+                
+                <textarea class="review-textarea" id="reviewText" placeholder="Напишите ваш отзыв здесь..."></textarea>
+                
+                <div class="form-buttons">
+                    <button class="form-btn submit-btn" id="submitReview">Отправить отзыв</button>
+                    <button class="form-btn cancel-btn" id="cancelReview">Отмена</button>
+                </div>
+            </div>
+            
+            <!-- Список отзывов -->
+            <div class="reviews-container" id="reviewsList">
+                <!-- Отзывы будут загружаться здесь -->
+            </div>
+        </div>
+    </div>
+
     <!-- Подвал -->
     <footer>
         <div class="container">
@@ -439,31 +717,224 @@
     </footer>
 
     <script>
-        // Открытие модального окна с информацией
+        // Элементы DOM
         const infoBtn = document.getElementById('infoBtn');
+        const reviewsBtn = document.getElementById('reviewsBtn');
         const infoModal = document.getElementById('infoModal');
-        const closeBtn = document.querySelector('.close-btn');
+        const reviewsModal = document.getElementById('reviewsModal');
+        const closeBtns = document.querySelectorAll('.close-btn');
+        const stars = document.querySelectorAll('.star');
+        const ratingText = document.getElementById('ratingText');
+        const reviewText = document.getElementById('reviewText');
+        const submitReviewBtn = document.getElementById('submitReview');
+        const cancelReviewBtn = document.getElementById('cancelReview');
+        const reviewsList = document.getElementById('reviewsList');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
         
+        // Переменные
+        let currentRating = 0;
+        let reviews = [];
+        
+        // Загрузка отзывов из localStorage
+        function loadReviews() {
+            const savedReviews = localStorage.getItem('metroShopReviews');
+            if (savedReviews) {
+                reviews = JSON.parse(savedReviews);
+            }
+            displayReviews();
+        }
+        
+        // Сохранение отзывов в localStorage
+        function saveReviews() {
+            localStorage.setItem('metroShopReviews', JSON.stringify(reviews));
+        }
+        
+        // Отображение отзывов
+        function displayReviews() {
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<div class="no-reviews">Пока нет отзывов. Будьте первым!</div>';
+                return;
+            }
+            
+            // Сортируем отзывы по дате (новые сначала)
+            const sortedReviews = [...reviews].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            reviewsList.innerHTML = '';
+            sortedReviews.forEach(review => {
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                // Создаем строку со звездами
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= review.rating) {
+                        starsHtml += '★';
+                    } else {
+                        starsHtml += '☆';
+                    }
+                }
+                
+                // Форматируем дату
+                const date = new Date(review.date);
+                const formattedDate = date.toLocaleDateString('ru-RU', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                reviewItem.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-author">${review.author}</div>
+                        <div class="review-date">${formattedDate}</div>
+                    </div>
+                    <div class="review-stars">${starsHtml}</div>
+                    <div class="review-text">${review.text}</div>
+                `;
+                
+                reviewsList.appendChild(reviewItem);
+            });
+        }
+        
+        // Установка рейтинга
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                currentRating = parseInt(star.getAttribute('data-value'));
+                
+                // Обновляем отображение звезд
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-value')) <= currentRating) {
+                        s.classList.add('selected');
+                    } else {
+                        s.classList.remove('selected');
+                    }
+                });
+                
+                // Обновляем текст рейтинга
+                const ratingTexts = [
+                    'Ужасно',
+                    'Плохо',
+                    'Нормально',
+                    'Хорошо',
+                    'Отлично'
+                ];
+                ratingText.textContent = ratingTexts[currentRating - 1];
+            });
+            
+            // Эффект при наведении на звезды
+            star.addEventListener('mouseover', () => {
+                const hoverRating = parseInt(star.getAttribute('data-value'));
+                stars.forEach(s => {
+                    if (parseInt(s.getAttribute('data-value')) <= hoverRating) {
+                        s.style.color = 'gold';
+                    } else {
+                        s.style.color = '#444';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseout', () => {
+                stars.forEach(s => {
+                    if (!s.classList.contains('selected')) {
+                        s.style.color = '#444';
+                    }
+                });
+            });
+        });
+        
+        // Отправка отзыва
+        submitReviewBtn.addEventListener('click', () => {
+            if (currentRating === 0) {
+                alert('Пожалуйста, выберите оценку');
+                return;
+            }
+            
+            if (reviewText.value.trim() === '') {
+                alert('Пожалуйста, напишите текст отзыва');
+                return;
+            }
+            
+            // Создаем новый отзыв
+            const newReview = {
+                id: Date.now(),
+                author: 'Аноним',
+                rating: currentRating,
+                text: reviewText.value.trim(),
+                date: new Date().toISOString()
+            };
+            
+            // Добавляем отзыв в массив
+            reviews.push(newReview);
+            
+            // Сохраняем и отображаем отзывы
+            saveReviews();
+            displayReviews();
+            
+            // Сбрасываем форму
+            currentRating = 0;
+            reviewText.value = '';
+            stars.forEach(s => s.classList.remove('selected'));
+            ratingText.textContent = 'Выберите оценку';
+            
+            // Меняем цвет звезд на исходный
+            stars.forEach(s => s.style.color = '#444');
+            
+            // Показываем сообщение об успехе
+            alert('Спасибо за ваш отзыв!');
+        });
+        
+        // Сброс формы отзыва
+        cancelReviewBtn.addEventListener('click', () => {
+            currentRating = 0;
+            reviewText.value = '';
+            stars.forEach(s => {
+                s.classList.remove('selected');
+                s.style.color = '#444';
+            });
+            ratingText.textContent = 'Выберите оценку';
+        });
+        
+        // Открытие/закрытие модальных окон
         infoBtn.addEventListener('click', () => {
             infoModal.style.display = 'flex';
         });
         
-        closeBtn.addEventListener('click', () => {
-            infoModal.style.display = 'none';
+        reviewsBtn.addEventListener('click', () => {
+            reviewsModal.style.display = 'flex';
+            // Загружаем отзывы при открытии окна
+            loadReviews();
         });
         
-        // Закрытие модального окна при клике вне его
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                infoModal.style.display = 'none';
+                reviewsModal.style.display = 'none';
+            });
+        });
+        
+        // Закрытие модальных окон при клике вне их
         window.addEventListener('click', (e) => {
             if (e.target === infoModal) {
                 infoModal.style.display = 'none';
             }
+            if (e.target === reviewsModal) {
+                reviewsModal.style.display = 'none';
+            }
         });
         
-        // Закрытие модального окна клавишей Escape
+        // Закрытие модальных окон клавишей Escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 infoModal.style.display = 'none';
+                reviewsModal.style.display = 'none';
             }
+        });
+        
+        // Кнопка меню для мобильных устройств
+        mobileMenuBtn.addEventListener('click', () => {
+            const buttonsContainer = document.querySelector('.buttons-container');
+            buttonsContainer.style.display = buttonsContainer.style.display === 'flex' ? 'none' : 'flex';
         });
         
         // Анимация при загрузке страницы
@@ -487,6 +958,38 @@
                     card.style.transform = 'translateY(0)';
                 }, 300 + index * 150);
             });
+            
+            // Адаптивное меню для мобильных устройств
+            if (window.innerWidth <= 768) {
+                const buttonsContainer = document.querySelector('.buttons-container');
+                buttonsContainer.style.display = 'none';
+                buttonsContainer.style.flexDirection = 'column';
+                buttonsContainer.style.alignItems = 'center';
+                buttonsContainer.style.width = '100%';
+                buttonsContainer.style.marginTop = '20px';
+                
+                // Закрытие меню при клике на ссылку
+                const links = buttonsContainer.querySelectorAll('a, button');
+                links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 768) {
+                            buttonsContainer.style.display = 'none';
+                        }
+                    });
+                });
+            }
+        });
+        
+        // Обработчик изменения размера окна
+        window.addEventListener('resize', () => {
+            const buttonsContainer = document.querySelector('.buttons-container');
+            if (window.innerWidth > 768) {
+                buttonsContainer.style.display = 'flex';
+                buttonsContainer.style.flexDirection = 'row';
+            } else {
+                buttonsContainer.style.display = 'none';
+                buttonsContainer.style.flexDirection = 'column';
+            }
         });
     </script>
 </body>
