@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METRO SHOP JOPKS | Лучший магазин саппортов для PUBG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8a2be2;
+            --primary-dark: #6a0dad;
+            --secondary-color: #121212;
+            --accent-color: #e0b0ff;
+            --text-color: #f5f5f5;
+            --text-secondary: #d0d0d0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(138, 43, 226, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(224, 176, 255, 0.7);
+        }
+        
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .logo-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+        
+        /* Главный контент */
+        .main-content {
+            flex: 1;
+            padding: 40px 0;
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+        
+        /* Кнопки */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #34b7f1);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        /* Модальное окно информации */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.5);
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .info-content {
+            font-size: 1.2rem;
+        }
+        
+        .info-section {
+            margin-bottom: 30px;
+        }
+        
+        .info-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-section p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            padding-left: 30px;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: #0a0a0a;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 2px solid var(--primary-dark);
+        }
+        
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                min-width: 200px;
+                padding: 15px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .modal-content {
+                padding: 25px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .info-content {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <div class="logo-text">METRO SHOP JOPKS</div>
+                    <div class="logo-subtitle">Лучший магазин саппортов для PUBG</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Герой-секция -->
+            <section class="hero">
+                <h1>🚀 ДОБРО ПОЖАЛОВАТЬ В METRO SHOP JOPKS! 🚀</h1>
+                <p>Мы предлагаем топовые саппорты для PUBG Mobile по самым выгодным ценам на рынке. Гарантируем качество, безопасность и быструю доставку!</p>
+                
+                <!-- Кнопки -->
+                <div class="buttons-container">
+                    <a href="https://t.me/JOPKSIK" target="_blank" class="btn btn-telegram">
+                        <i class="fab fa-telegram"></i> Телеграмм группа
+                    </a>
+                    <button id="infoBtn" class="btn btn-info">
+                        <i class="fas fa-info-circle"></i> Информация о магазине
+                    </button>
+                </div>
+            </section>
+
+            <!-- Преимущества -->
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Топовые саппорты</h3>
+                    <p>Только качественные и проверенные саппорты от лучших разработчиков</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Дешевые цены</h3>
+                    <p>Самые низкие цены на рынке с регулярными акциями и скидками</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Мгновенная доставка</h3>
+                    <p>Получите товар сразу после оплаты в автоматическом режиме</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Безопасность</h3>
+                    <p>Гарантируем конфиденциальность и безопасность всех операций</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальное окно с информацией -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 Shop JOPKS - Лучший магазин с саппором для игры в PUBG</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            
+            <div class="info-content">
+                <div class="info-section">
+                    <h3><i class="fas fa-star"></i> Почему стоит покупать у нас?</h3>
+                    <p>✨ Дешевые цены - мы предлагаем лучшие цены на рынке!</p>
+                    <p>🚀 Хорошие саппоры - только качественный и проверенный софт</p>
+                    <p>🔒 Безопасность - гарантируем конфиденциальность ваших данных</p>
+                    <p>⚡ Мгновенная доставка - получите товар сразу после оплаты</p>
+                    <p>👨‍💻 Поддержка 24/7 - всегда готовы помочь с любыми вопросами</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-gift"></i> Наши преимущества</h3>
+                    <p>🎯 Автоматическая выдача товара - никаких ожиданий</p>
+                    <p>💎 Регулярные обновления - всегда актуальные версии</p>
+                    <p>🏅 Гарантия на все товары - уверенность в покупке</p>
+                    <p>📚 Подробные инструкции - разберется даже новичок</p>
+                    <p>🎁 Бонусы постоянным клиентам - система лояльности</p>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-headset"></i> Поддержка клиентов</h3>
+                    <p>📞 Быстрые ответы в Telegram - среднее время ответа 5 минут</p>
+                    <p>🤝 Помощь с установкой и настройкой</p>
+                    <p>🔄 Возврат средств при возникновении проблем</p>
+                    <p>🎮 Сообщество игроков - обменивайтесь опытом с другими</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">© 2026 METRO SHOP JOPKS. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Открытие модального окна с информацией
+        const infoBtn = document.getElementById('infoBtn');
+        const infoModal = document.getElementById('infoModal');
+        const closeBtn = document.querySelector('.close-btn');
+        
+        infoBtn.addEventListener('click', () => {
+            infoModal.style.display = 'flex';
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            infoModal.style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        window.addEventListener('click', (e) => {
+            if (e.target === infoModal) {
+                infoModal.style.display = 'none';
+            }
+        });
+        
+        // Закрытие модального окна клавишей Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                infoModal.style.display = 'none';
+            }
+        });
+        
+        // Анимация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Анимация карточек преимуществ
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 300 + index * 150);
+            });
+        });
+    </script>
+</body>
+</html>
